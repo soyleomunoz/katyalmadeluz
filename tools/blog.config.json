@@ -32,5 +32,7 @@
         "qué es el Reiki, beneficios, cómo es una sesión, preguntas frecuentes y agenda"
       ]
     ]
-  }
+  },
+  "nombre_html": "<span style=\"color:#B9A7D9\">Reiki &amp; Healing</span><span style=\"color:#E8A9B8\"> by Katy Rivera</span>",
+  "creditos_html": "Hecho con <span style=\"font-size:.8em\">💜</span> en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\" style=\"color:#f5f9ff;font-weight:inherit;text-decoration:none\">Gestix<span style=\"color:#00c2e0\">Pro</span></a>"
 }
