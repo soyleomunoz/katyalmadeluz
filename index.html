@@ -569,7 +569,59 @@ button.chakra{cursor:pointer;font-family:var(--fuente-texto);width:100%}
 </style>
 <!-- Verificación de dominio en Meta: reemplaza CODIGO y quita los signos de comentario.
 <meta name="facebook-domain-verification" content="CODIGO"> -->
-<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>
+<style id="blog-css">
+/* ===== Blog (tarjetas + artículo en modal) ===== */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px;margin-top:42px;text-align:left}
+.blog-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid rgba(128,98,154,.18);border-radius:22px;overflow:hidden;text-decoration:none;color:#4D3A50;box-shadow:0 10px 30px rgba(128,98,154,.12);transition:transform .3s ease,box-shadow .3s ease}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(128,98,154,.22)}
+.blog-card:focus-visible{outline:3px solid #8E5CC2;outline-offset:3px}
+.blog-card img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;display:block}
+.blog-card-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 24px;flex:1}
+.blog-card-cat{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#80629A}
+.blog-card-titulo{font-family:var(--fuente-titulo);font-size:1.45rem;font-weight:600;line-height:1.22;color:#4D3A50}
+.blog-card-resumen{font-size:.95rem;line-height:1.6;color:#756B78}
+.blog-card-meta{font-size:.8rem;color:#756B78}
+.blog-card-leer{margin-top:auto;padding-top:6px;font-weight:700;font-size:.92rem;color:#80629A}
+.blog-modal{position:fixed;inset:0;z-index:3000;background:rgba(77,58,80,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;overscroll-behavior:contain}
+.blog-modal[hidden]{display:none}
+.blog-modal-box{position:relative;width:100%;max-width:780px;background:#FFFDF9;color:#4D3A50;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.blog-modal-box::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(135deg,#8E5CC2,#B06FA3);z-index:1}
+.blog-modal-close{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#4D3A50;font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.blog-modal-close:hover{background:#8E5CC2;color:#fff}
+.blog-modal .gx-share-btn{width:42px!important;height:42px!important;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.blog-modal-cover{display:block;width:100%;height:auto;aspect-ratio:21/8;object-fit:cover;background:#F7F1EA}
+.blog-modal-inner{padding:28px 38px 36px}
+.blog-modal-cat{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#80629A;background:#F7F1EA;border:1px solid rgba(128,98,154,.18);padding:5px 12px;border-radius:999px}
+.blog-modal h2{font-family:var(--fuente-titulo);font-weight:600;font-size:clamp(1.65rem,3.6vw,2.25rem);line-height:1.18;color:#4D3A50;margin:14px 0 8px}
+.blog-modal-meta{font-size:.86rem;color:#756B78;margin:0 0 20px}
+.blog-modal-body{font-size:1.03rem;line-height:1.75;color:#4D3A50}
+.blog-modal-body h3{font-family:var(--fuente-titulo);font-weight:600;font-size:1.45rem;line-height:1.3;color:#4D3A50;margin:28px 0 10px}
+.blog-modal-body p{margin:0 0 15px}
+.blog-modal-body ul,.blog-modal-body ol{margin:0 0 18px;padding-left:22px}
+.blog-modal-body li{margin-bottom:8px}
+.blog-modal-body strong{color:#4D3A50}
+.blog-modal-body a{color:#80629A}
+.blog-modal-nota{margin:22px 0 0;padding:13px 16px;border-left:4px solid #8E5CC2;border-radius:10px;background:#F7F1EA;font-size:.9rem;line-height:1.6;color:#756B78}
+.blog-modal-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 18px;margin-top:26px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,#8E5CC2,#B06FA3);color:#fff}
+.blog-modal-cta p{flex:1 1 240px;margin:0;line-height:1.55}
+.blog-modal-cta strong{display:block;font-family:var(--fuente-titulo);font-size:1.2rem;font-weight:600;color:inherit;margin-bottom:2px}
+.blog-modal-cta .bm-cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:999px;background:#fff;color:#80629A;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.blog-modal-cta .bm-cta-btn:hover{transform:translateY(-2px)}
+.blog-modal-cta .bm-cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.blog-modal-abierto,html.blog-modal-abierto body{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.blog-modal:not([hidden]) .blog-modal-box{animation:bm-entra .35s ease}@keyframes bm-entra{from{opacity:0;transform:translateY(18px)}}}
+@media (max-width:600px){.blog-modal{padding:12px 10px}.blog-modal-inner{padding:22px 20px 28px}.blog-modal-cta{padding:18px}.blog-modal-cta .bm-cta-btn{width:100%;white-space:normal;text-align:center}}
+</style>
+<style id="blog-nav-css">
+.blog-seccion{background:linear-gradient(180deg,#FFFDF9 0%,#F7F1EA 100%)}
+.blog-card.revelar.activo:hover{transform:translateY(-5px)}
+@media (min-width:761px) and (max-width:1100px){.nav-links{gap:16px}.nav-links a{font-size:.9rem}.nav-links .btn{padding:9px 16px}}
+@media (min-width:761px) and (max-width:980px){.nav-marca-texto{display:none}}
+</style>
+<style id="gx-anuncio-css">@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}aside.gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}aside.gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}aside.gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}aside.gx-ad .gx-logo b{font-weight:800;color:#00c2e0}aside.gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}aside.gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}aside.gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}aside.gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}aside.gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}aside.gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){aside.gx-ad,aside.gx-ad::after{animation:none}}@media (max-width:420px){aside.gx-ad .gx-logo{font-size:1.05rem}aside.gx-ad{padding:10px 12px}}</style>
+<script type="application/ld+json" id="ld-blog">{"@context": "https://schema.org", "@type": "Blog", "name": "Blog de Reiki & Healing by Katy Rivera", "url": "https://katyalmadeluz.cl/#blog", "inLanguage": "es-CL", "publisher": {"@type": "Organization", "name": "Reiki & Healing by Katy Rivera", "url": "https://katyalmadeluz.cl/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Tu primera sesión de Reiki a domicilio: qué esperar y cómo prepararte", "url": "https://katyalmadeluz.cl/blog/primera-sesion-de-reiki-a-domicilio-que-esperar.html", "datePublished": "2026-12-13", "image": "https://katyalmadeluz.cl/og/blog/primera-sesion-de-reiki-a-domicilio-que-esperar.jpg", "description": "Si nunca has vivido una sesión de Reiki, aquí te contamos cómo es la experiencia a domicilio, cuánto dura y qué puedes hacer para disfrutarla al máximo."}, {"@type": "BlogPosting", "headline": "Los 7 chakras explicados de forma simple", "url": "https://katyalmadeluz.cl/blog/los-7-chakras-explicados-de-forma-simple.html", "datePublished": "2026-12-13", "image": "https://katyalmadeluz.cl/og/blog/los-7-chakras-explicados-de-forma-simple.jpg", "description": "Una guía breve para conocer los siete centros energéticos que se armonizan en el Reiki: dónde se ubican, qué representan y cuál es su sílaba semilla."}, {"@type": "BlogPosting", "headline": "Autocuidado: cómo crear pequeñas pausas de bienestar en tu semana", "url": "https://katyalmadeluz.cl/blog/pausas-de-autocuidado-en-tu-semana.html", "datePublished": "2026-12-13", "image": "https://katyalmadeluz.cl/og/blog/pausas-de-autocuidado-en-tu-semana.jpg", "description": "Ideas simples para hacerte un espacio de calma en medio de la semana, desde unas respiraciones conscientes hasta una sesión de Reiki en casa."}]}</script>
+</head>
 <body>
 
 <a href="#inicio" class="enlace-saltar">Saltar al contenido</a>
@@ -590,6 +642,7 @@ button.chakra{cursor:pointer;font-family:var(--fuente-texto);width:100%}
         <li><a href="#beneficios">Beneficios</a></li>
         <li><a href="#chakras">Chakras</a></li>
         <li><a href="#precios">Precios</a></li>
+        <li><a href="#blog">Blog</a></li>
         <li><a href="#contacto">Contacto</a></li>
         <li><a href="#contacto" class="btn btn-principal js-ir-formulario">Agenda tu sesión</a></li>
       </ul>
@@ -911,6 +964,48 @@ button.chakra{cursor:pointer;font-family:var(--fuente-texto);width:100%}
   </div>
 </section>
 
+<!-- ===== BLOG ===== -->
+<section class="blog-seccion" id="blog">
+  <span class="aura aura-lila" style="width:420px;height:420px;top:-60px;right:-160px"></span>
+  <div class="contenedor centro">
+    <span class="etiqueta revelar">Blog</span>
+    <h2 class="titulo-seccion revelar">Lecturas para tu bienestar</h2>
+    <p class="intro-seccion revelar revelar-retraso-1">Ideas simples sobre Reiki, los chakras y el autocuidado para acompañarte entre una sesión y otra.</p>
+    <div class="blog-grid">
+      <a class="blog-card revelar" href="blog/primera-sesion-de-reiki-a-domicilio-que-esperar.html" data-articulo="primera-sesion-de-reiki-a-domicilio-que-esperar">
+        <img src="img/blog/primera-sesion-de-reiki-a-domicilio-que-esperar.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Tu sesión</span>
+          <span class="blog-card-titulo">Tu primera sesión de Reiki a domicilio: qué esperar y cómo prepararte</span>
+          <span class="blog-card-resumen">Si nunca has vivido una sesión de Reiki, aquí te contamos cómo es la experiencia a domicilio, cuánto dura y qué puedes hacer para disfrutarla al máximo.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="blog-card revelar" href="blog/los-7-chakras-explicados-de-forma-simple.html" data-articulo="los-7-chakras-explicados-de-forma-simple">
+        <img src="img/blog/los-7-chakras-explicados-de-forma-simple.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Chakras</span>
+          <span class="blog-card-titulo">Los 7 chakras explicados de forma simple</span>
+          <span class="blog-card-resumen">Una guía breve para conocer los siete centros energéticos que se armonizan en el Reiki: dónde se ubican, qué representan y cuál es su sílaba semilla.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+      <a class="blog-card revelar" href="blog/pausas-de-autocuidado-en-tu-semana.html" data-articulo="pausas-de-autocuidado-en-tu-semana">
+        <img src="img/blog/pausas-de-autocuidado-en-tu-semana.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="blog-card-body">
+          <span class="blog-card-cat">Autocuidado</span>
+          <span class="blog-card-titulo">Autocuidado: cómo crear pequeñas pausas de bienestar en tu semana</span>
+          <span class="blog-card-resumen">Ideas simples para hacerte un espacio de calma en medio de la semana, desde unas respiraciones conscientes hasta una sesión de Reiki en casa.</span>
+          <span class="blog-card-meta">13 de diciembre de 2026 · 3 min de lectura</span>
+          <span class="blog-card-leer">Leer artículo <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== CTA EMOCIONAL ===== -->
 <section class="cta-final" aria-label="Invitación a agendar">
   <span class="aura aura-rosa" style="width:500px;height:500px;top:-160px;left:-120px;opacity:.7"></span>
@@ -999,6 +1094,7 @@ button.chakra{cursor:pointer;font-family:var(--fuente-texto);width:100%}
           <li><a href="#chakras">Los 7 chakras</a></li>
           <li><a href="#precios">Precios</a></li>
           <li><a href="#cobertura">Cobertura</a></li>
+          <li><a href="#blog">Blog</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -1018,6 +1114,114 @@ button.chakra{cursor:pointer;font-family:var(--fuente-texto);width:100%}
     </div>
   </div>
 </footer>
+
+<!-- ===== ARTÍCULOS DEL BLOG (modales) ===== -->
+<div class="blog-modal" id="articulo-primera-sesion-de-reiki-a-domicilio-que-esperar" data-slug="primera-sesion-de-reiki-a-domicilio-que-esperar" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/primera-sesion-de-reiki-a-domicilio-que-esperar.jpg" data-portada-alt="Katy Rivera realizando una sesión de Reiki con imposición suave de manos" data-resumen="Si nunca has vivido una sesión de Reiki, aquí te contamos cómo es la experiencia a domicilio, cuánto dura y qué puedes hacer para disfrutarla al máximo." role="dialog" aria-modal="true" aria-labelledby="titulo-primera-sesion-de-reiki-a-domicilio-que-esperar" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/primera-sesion-de-reiki-a-domicilio-que-esperar.html" data-titulo="Tu primera sesión de Reiki a domicilio: qué esperar y cómo prepararte" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/primera-sesion-de-reiki-a-domicilio-que-esperar.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Tu sesión</span>
+      <h2 id="titulo-primera-sesion-de-reiki-a-domicilio-que-esperar">Tu primera sesión de Reiki a domicilio: qué esperar y cómo prepararte</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Es normal sentir curiosidad, y quizás un poco de nervios, antes de tu primera sesión de Reiki. La buena noticia es que no necesitas experiencia previa ni preparar nada complicado: la idea es que descanses y te regales un momento para ti, en la comodidad de tu hogar.</p>
+<h3>¿Cómo es una sesión de Reiki?</h3>
+<p>El Reiki es una práctica de bienestar de origen japonés orientada a la relajación y la armonización de la energía. Durante la sesión te recuestas cómodamente, con tu ropa puesta, mientras Katy realiza una imposición suave de manos. No hay masajes ni movimientos bruscos: es un espacio de calma para respirar y soltar.</p>
+<p>Cada sesión dura aproximadamente 30 minutos e incluye aromaterapia, que ayuda a crear una atmósfera agradable y relajante.</p>
+<h3>Antes de que llegue Katy</h3>
+<ul>
+<li><strong>Elige un rincón tranquilo:</strong> un dormitorio o un living donde puedas recostarte y donde haya poco ruido.</li>
+<li><strong>Usa ropa cómoda:</strong> algo suelto que te permita relajarte sin apretarte.</li>
+<li><strong>Silencia el celular:</strong> esos 30 minutos son solo para ti.</li>
+<li><strong>Avisa en casa:</strong> si vives con más personas, cuéntales que tendrás un momento de descanso para evitar interrupciones.</li>
+<li><strong>No comas en abundancia justo antes:</strong> así te será más fácil acomodarte y relajarte.</li>
+</ul>
+<h3>Durante la sesión</h3>
+<p>Solo tienes que acomodarte y respirar con calma. Puedes cerrar los ojos, dejar que la mente se aquiete y poner atención a cómo se siente tu cuerpo. Cada persona vive la sesión de forma distinta: hay quienes la describen como una relajación profunda y otras personas simplemente disfrutan de un rato de silencio que les hacía falta. Todas esas experiencias son válidas.</p>
+<p>Si en algún momento algo te incomoda, puedes decirlo con total confianza: la sesión se adapta a ti.</p>
+<h3>Después de la sesión</h3>
+<p>Tómate unos minutos antes de volver a tus actividades. Puedes tomar un vaso de agua, quedarte un rato en silencio o anotar cómo te sentiste. Muchas personas aprovechan ese estado de calma para descansar o acostarse más temprano.</p>
+<h3>¿Dónde se realizan las sesiones y cómo agendar?</h3>
+<p>Las sesiones son a domicilio en Santiago, con cobertura habitual dentro del anillo Américo Vespucio. Para comunas aledañas puedes consultar por un pequeño recargo según la ubicación.</p>
+<p>Agendar es simple: le escribes a Katy por WhatsApp, coordinan el día y el horario que mejor te acomode, y ella llega a tu casa con todo lo necesario para la sesión. La sesión individual tiene un valor de $20.000 y es ideal para vivir tu primera experiencia.</p>
+      </div>
+      <p class="blog-modal-nota">🌸 El Reiki es una práctica complementaria de bienestar y relajación. No reemplaza tratamientos médicos ni psicológicos.</p>
+      <div class="blog-modal-cta"><p><strong>¿Te gustaría vivir esta experiencia en tu hogar?</strong>Escríbele a Katy y coordinen tu sesión de Reiki a domicilio en Santiago.</p><a href="#contacto" class="bm-cta-btn js-ir-formulario" data-cerrar-articulo>Agendar mi sesión</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20katyalmadeluz.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="articulo-los-7-chakras-explicados-de-forma-simple" data-slug="los-7-chakras-explicados-de-forma-simple" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/los-7-chakras-explicados-de-forma-simple.jpg" data-portada-alt="Siete esferas de luz con los colores de los chakras, del rojo al violeta" data-resumen="Una guía breve para conocer los siete centros energéticos que se armonizan en el Reiki: dónde se ubican, qué representan y cuál es su sílaba semilla." role="dialog" aria-modal="true" aria-labelledby="titulo-los-7-chakras-explicados-de-forma-simple" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/los-7-chakras-explicados-de-forma-simple.html" data-titulo="Los 7 chakras explicados de forma simple" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/los-7-chakras-explicados-de-forma-simple.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Chakras</span>
+      <h2 id="titulo-los-7-chakras-explicados-de-forma-simple">Los 7 chakras explicados de forma simple</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Si has escuchado hablar de los chakras pero no tienes claro qué son, esta guía es para ti. En la tradición del yoga y en distintas prácticas de bienestar, los chakras son siete centros energéticos que recorren el cuerpo, desde la base de la columna hasta la coronilla. En cada sesión de Reiki, la energía se armoniza a través de ellos.</p>
+<p>Cada chakra tiene un nombre en sánscrito, un color asociado y una sílaba semilla (bija mantra): un sonido que tradicionalmente se usa en la meditación. Aquí los recorremos de abajo hacia arriba.</p>
+<h3>1. Raíz (Muladhara)</h3>
+<p>Se ubica en la base de la columna y se asocia con la seguridad, la estabilidad, el arraigo y la conexión con la tierra. Su color es el rojo y su sílaba semilla es <strong>Lam</strong>. Se representa con un loto de cuatro pétalos y un cuadrado, símbolo del elemento tierra: la base sobre la que se sostiene todo lo demás.</p>
+<h3>2. Sacro (Svadhisthana)</h3>
+<p>Se sitúa bajo el ombligo y se relaciona con las emociones, la creatividad, el placer y la capacidad de disfrutar y fluir con los cambios. Su color es el naranjo y su sílaba semilla es <strong>Vam</strong>. Se representa con un loto de seis pétalos y una luna creciente, símbolo del elemento agua.</p>
+<h3>3. Plexo solar (Manipura)</h3>
+<p>Se ubica en la zona del estómago y se asocia con la energía vital, la voluntad, la confianza y el poder personal. Su color es el amarillo y su sílaba semilla es <strong>Ram</strong>. Su loto de diez pétalos lleva un triángulo que evoca el fuego interior que impulsa a la acción.</p>
+<h3>4. Corazón (Anahata)</h3>
+<p>Está en el centro del pecho y es el puente entre los chakras inferiores y los superiores. Se asocia con el amor, la compasión, la armonía y la capacidad de dar y recibir afecto. Su color es el verde y su sílaba semilla es <strong>Yam</strong>, representada dentro de una estrella de seis puntas en un loto de doce pétalos.</p>
+<h3>5. Garganta (Vishuddha)</h3>
+<p>Se ubica en la garganta y se asocia con la comunicación, la expresión personal y la capacidad de decir la propia verdad con serenidad. También se vincula con la escucha y la expresión creativa. Su color es el celeste y su sílaba semilla es <strong>Ham</strong>, en un loto de dieciséis pétalos.</p>
+<h3>6. Tercer ojo (Ajna)</h3>
+<p>Situado en el entrecejo, se relaciona con la intuición, la imaginación, la percepción y la conexión interior. Su color es el índigo y su símbolo tradicional es un loto de dos pétalos con la sílaba <strong>Om</strong> en el centro.</p>
+<h3>7. Corona (Sahasrara)</h3>
+<p>Ubicado en la coronilla, se asocia con la espiritualidad, la conciencia y la sensación de conexión con algo más grande que uno mismo. Su color es el violeta y se representa con el loto de mil pétalos y la sílaba sagrada <strong>Om</strong>.</p>
+<h3>Un ejercicio simple para conocerlos</h3>
+<p>Siéntate en un lugar cómodo, cierra los ojos y lleva tu atención a cada zona, de la base de la columna hacia la coronilla, durante unas cuantas respiraciones. No se trata de hacerlo perfecto, sino de regalarte un momento de pausa y observar cómo te sientes.</p>
+<p>En la sección de chakras de esta web puedes revisar cada uno con más detalle. Y si quieres vivir una sesión de Reiki en tu casa, Katy puede acompañarte.</p>
+      </div>
+      <p class="blog-modal-nota">🌸 El Reiki es una práctica complementaria de bienestar y relajación. No reemplaza tratamientos médicos ni psicológicos.</p>
+      <div class="blog-modal-cta"><p><strong>¿Te gustaría vivir esta experiencia en tu hogar?</strong>Escríbele a Katy y coordinen tu sesión de Reiki a domicilio en Santiago.</p><a href="#contacto" class="bm-cta-btn js-ir-formulario" data-cerrar-articulo>Agendar mi sesión</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20katyalmadeluz.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
+<div class="blog-modal" id="articulo-pausas-de-autocuidado-en-tu-semana" data-slug="pausas-de-autocuidado-en-tu-semana" data-fecha="2026-12-13" data-lectura="3" data-portada="img/blog/pausas-de-autocuidado-en-tu-semana.jpg" data-portada-alt="Logo de Reiki &amp; Healing by Katy Rivera sobre un fondo lila y rosado" data-resumen="Ideas simples para hacerte un espacio de calma en medio de la semana, desde unas respiraciones conscientes hasta una sesión de Reiki en casa." role="dialog" aria-modal="true" aria-labelledby="titulo-pausas-de-autocuidado-en-tu-semana" hidden>
+  <div class="blog-modal-box">
+    <button type="button" class="gx-share-btn" data-gx-compartir data-url="blog/pausas-de-autocuidado-en-tu-semana.html" data-titulo="Autocuidado: cómo crear pequeñas pausas de bienestar en tu semana" style="position:absolute;top:12px;right:62px;z-index:2" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <button type="button" class="blog-modal-close" aria-label="Cerrar artículo">&times;</button>
+    <img class="blog-modal-cover" src="img/blog/pausas-de-autocuidado-en-tu-semana.jpg" alt="" loading="lazy" width="1200" height="630">
+    <div class="blog-modal-inner">
+      <span class="blog-modal-cat">Autocuidado</span>
+      <h2 id="titulo-pausas-de-autocuidado-en-tu-semana">Autocuidado: cómo crear pequeñas pausas de bienestar en tu semana</h2>
+      <p class="blog-modal-meta">13 de diciembre de 2026 · 3 min de lectura</p>
+      <div class="blog-modal-body">
+<p>Entre el trabajo, la casa y los compromisos, es fácil que el tiempo para ti quede siempre para después. El autocuidado no tiene por qué ser complicado: muchas veces parte con algo tan simple como reservar unos minutos para detenerte.</p>
+<h3>¿Por qué vale la pena hacer pausas?</h3>
+<p>Una pausa es un momento para salir del modo automático, respirar y notar cómo estás. No lo resuelve todo, pero puede ayudarte a terminar el día con un poco más de calma y a reconectar contigo.</p>
+<h3>Cinco ideas para tu semana</h3>
+<ul>
+<li><strong>Tres respiraciones al despertar:</strong> antes de mirar el celular, inhala lento por la nariz y exhala por la boca, tres veces.</li>
+<li><strong>Un aroma que te guste:</strong> una infusión o una vela pueden convertirse en la señal de que llegó tu momento de pausa.</li>
+<li><strong>Diez minutos sin pantallas:</strong> al final del día, deja el celular a un lado y date un rato de silencio, lectura o música suave.</li>
+<li><strong>Un rincón de calma:</strong> elige un espacio de tu casa, aunque sea pequeño, para descansar y desconectarte.</li>
+<li><strong>Una cita contigo:</strong> agenda tu momento de bienestar como agendarías cualquier otro compromiso importante.</li>
+</ul>
+<h3>El Reiki como parte de tu rutina</h3>
+<p>Una sesión de Reiki es una forma de regalarte una pausa más profunda: unos 30 minutos de relajación, con aromaterapia incluida y en la comodidad de tu hogar. Hay personas que la viven como una experiencia puntual y otras que prefieren hacerla parte de su rutina de autocuidado.</p>
+<p>Para quienes quieren darle continuidad existe el pack de 4 sesiones ($68.000) y, desde la quinta sesión, un precio preferencial de $15.000 por sesión. La sesión individual tiene un valor de $20.000.</p>
+<h3>Escúchate</h3>
+<p>Cada persona tiene su propio ritmo. Lo importante es encontrar pausas que te hagan sentido y que puedas mantener en el tiempo. Y si sientes que necesitas más apoyo, recuerda que el Reiki es complementario y no reemplaza la atención médica ni psicológica.</p>
+      </div>
+      <p class="blog-modal-nota">🌸 El Reiki es una práctica complementaria de bienestar y relajación. No reemplaza tratamientos médicos ni psicológicos.</p>
+      <div class="blog-modal-cta"><p><strong>¿Te gustaría vivir esta experiencia en tu hogar?</strong>Escríbele a Katy y coordinen tu sesión de Reiki a domicilio en Santiago.</p><a href="#contacto" class="bm-cta-btn js-ir-formulario" data-cerrar-articulo>Agendar mi sesión</a></div>
+      <aside class="gx-ad" aria-label="Publicidad de GestixPro"><span class="gx-pub">Publicidad</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">Visitar web</a><a class="gx-btn" href="https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20katyalmadeluz.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener sponsored">Escribir por WhatsApp</a></span></aside>
+    </div>
+  </div>
+</div>
 
 <!-- ===== MODAL CHAKRAS ===== -->
 <div class="modal-chakra" id="modalChakra" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" hidden>
@@ -1512,7 +1716,7 @@ window.TRACKING = {
     }
   }
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.closest('.gx-ad, .gx-share-pop')) return;
     var h = a.getAttribute('href') || '';
     if (isCheckout(a)) { forward(a); track('InitiateCheckout', T.googleAdsCheckoutLabel); }
     else if (isSchedule(a)) track('Schedule', T.googleAdsLeadLabel);
@@ -1559,5 +1763,249 @@ window.TRACKING = {
   if (c === 'granted') load(); else if (c !== 'denied') show();
 })();
 </script>
+<script id="blog-js">
+// ── Blog: cada tarjeta enlaza a la página estática del artículo (blog/<slug>.html),
+//    que es la que indexan Google y los buscadores de IA; en la portada se lee en un modal.
+(function(){
+  var abierto = null, origen = null;
+  function cerrarOtros(){
+    var pp = document.getElementById('politica-de-privacidad');
+    if (pp && pp.open && pp.close) pp.close();
+    var mc = document.getElementById('modalChakra'); if (mc && !mc.hidden) { var bc = document.getElementById('modalCerrar'); if (bc) bc.click(); }
+  }
+  function abrir(slug){
+    var m = document.getElementById('articulo-' + slug);
+    if (!m) return false;
+    if (abierto && abierto !== m) cerrar(true);
+    cerrarOtros();
+    if (!abierto) origen = document.activeElement;
+    m.hidden = false; abierto = m;
+    document.documentElement.classList.add('blog-modal-abierto');
+    m.scrollTop = 0;
+    m.querySelector('.blog-modal-close').focus({preventScroll:true});
+    if (history.replaceState) history.replaceState(null, '', '#articulo-' + slug);
+    return true;
+  }
+  function cerrar(sinFoco){
+    if (!abierto) return;
+    abierto.hidden = true; abierto = null;
+    document.documentElement.classList.remove('blog-modal-abierto');
+    if (history.replaceState && location.hash.indexOf('#articulo-') === 0) history.replaceState(null, '', location.pathname + location.search + '#blog');
+    if (!sinFoco && origen && origen.focus) origen.focus({preventScroll:true});
+  }
+  window.blogAbrirArticulo = abrir; window.blogCerrarArticulo = cerrar;
+  document.querySelectorAll('.blog-card[data-articulo]').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      if (abrir(card.getAttribute('data-articulo'))) e.preventDefault();
+    });
+  });
+  document.querySelectorAll('.blog-modal').forEach(function(m){
+    m.querySelector('.blog-modal-close').addEventListener('click', function(){ cerrar(); });
+    m.addEventListener('click', function(e){ if (e.target === m) cerrar(); });
+  });
+  // El botón del llamado a la acción cierra el artículo antes de llevar al contacto
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('[data-cerrar-articulo]')) cerrar(true);
+  }, true);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && abierto) cerrar(); });
+  if (location.hash.indexOf('#articulo-') === 0) abrir(decodeURIComponent(location.hash.slice(10)));
+})();
+</script>
+<style id="gx-compartir-tema">:root{--gx-bg:#8E5CC2;--gx-fg:#ffffff;--gx-bg-hover:#80629A;--gx-fg-hover:#ffffff}</style>
+<!-- ═══ GestixPro · Compartir (menú compacto: copiar, Instagram, Facebook, WhatsApp, correo) ═══
+     Uso: cualquier botón con  onclick="gxCompartir(this, URL, TÍTULO)"  o con los atributos
+     data-gx-compartir data-url="..." data-titulo="..."  (si falta data-url usa la página actual).
+     Tarjetas del blog: gxTarjetas('selector') agrega el botón a cada tarjeta (también a las
+     que se creen después con JS), con la URL del enlace blog/... de la tarjeta y su título.
+     Colores: definir en :root --gx-bg, --gx-fg, --gx-bg-hover y --gx-fg-hover con la marca.
+     data-url="auto": usa el último artículo abierto (window.gxArticuloActual), que se registra
+     solo al hacer clic en cualquier enlace a blog/... o en la tarjeta que lo contiene.
+     El menú se dibuja sobre el body con posición fija, así funciona dentro de modales. -->
+<style id="gx-compartir-css">
+.gx-share-btn{width:2.2rem;height:2.2rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gx-bg,#1d1d1f);color:var(--gx-fg,#fff);cursor:pointer;padding:0;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .15s,background .2s,color .2s}
+.gx-share-btn:hover,.gx-share-btn:focus-visible,.gx-share-btn[aria-expanded="true"]{background:var(--gx-bg-hover,#444);color:var(--gx-fg-hover,#fff);transform:scale(1.06)}
+.gx-share-btn:focus-visible{outline:2px solid var(--gx-bg,#1d1d1f);outline-offset:2px}
+.gx-share-card{position:absolute;right:var(--gx-card-x,14px);bottom:var(--gx-card-y,14px);z-index:3;width:2.1rem;height:2.1rem}
+.gx-share-btn svg{width:1.05rem;height:1.05rem}
+.gx-share-pop,.gx-share-tip{margin:0;inset:auto;border:0;overflow:visible}
+.gx-share-pop{position:fixed;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);opacity:0;transform:translateY(4px) scale(.96);transition:opacity .15s,transform .15s;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.gx-share-pop.on{opacity:1;transform:none}
+.gx-share-pop a,.gx-share-pop button{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;cursor:pointer;color:#fff;text-decoration:none;transition:transform .15s,filter .15s;position:relative}
+.gx-share-pop a:hover,.gx-share-pop button:hover,.gx-share-pop a:focus-visible,.gx-share-pop button:focus-visible{transform:translateY(-2px);filter:brightness(1.08)}
+.gx-share-pop :focus-visible{outline:2px solid #1d1d1f;outline-offset:2px}
+.gx-share-pop svg{width:16px;height:16px;fill:currentColor}
+.gx-share-pop .gx-copy{background:#5f6368}.gx-share-pop .gx-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.gx-share-pop .gx-fb{background:#1877F2}.gx-share-pop .gx-wa{background:#25D366}.gx-share-pop .gx-mail{background:#EA4335}
+.gx-share-tip{position:fixed;z-index:2147483001;background:#1d1d1f;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:8px;max-width:260px;text-align:center;pointer-events:none;opacity:0;transition:opacity .15s}
+.gx-share-tip.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.gx-share-pop,.gx-share-pop a,.gx-share-pop button{transition:none}}
+</style>
+<script id="gx-compartir-js">
+(function(){
+  if (window.gxCompartir) return;
+  var I = {
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7.1 21a4.1 4.1 0 0 1-2.9-7l2.8-2.8a1 1 0 1 1 1.4 1.4l-2.8 2.8a2.1 2.1 0 0 0 3 3l2.8-2.8a1 1 0 1 1 1.4 1.4L10 19.8A4.1 4.1 0 0 1 7.1 21zm9.3-7.4a1 1 0 0 1-.7-1.7l2.8-2.8a2.1 2.1 0 0 0-3-3l-2.8 2.8a1 1 0 1 1-1.4-1.4L14 4.2a4.1 4.1 0 0 1 5.8 5.8l-2.8 2.8a1 1 0 0 1-.6.8z"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.9 5.5 5.5 0 0 0-3.9-1.5C15 2.7 9 2.7 7.5 2.8a5.5 5.5 0 0 0-3.9 1.5 5.5 5.5 0 0 0-1.5 3.9C2 9.7 2 15.7 2.1 17.2a5.4 5.4 0 0 0 1.5 3.9 5.5 5.5 0 0 0 3.9 1.5c1.5.1 7.5.1 9 0a5.4 5.4 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.5.1-7.5 0-9zm-2 10.6a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4.1.1-5.2-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.2s-.1-4.1.4-5.2a3 3 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4.1-.1 5.2.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4.1-.4 5.2z"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1A28 28 0 0 0 14.6 2C11.9 2 10 3.7 10 6.7v2.8H7v4h3V22h4z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5.3-.5a.6.6 0 0 0 0-.5c0-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm8.4-18.2A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.3-1.7A11.8 11.8 0 0 0 12 23.7 11.9 11.9 0 0 0 20.4 3.6z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg>'
+  };
+  window.gxIconoCompartir = I.share;
+  var pop = null, tip = null, origen = null, tTip;
+  function cerrar(volverFoco){
+    if (!pop) return;
+    try { if (pop.hidePopover) pop.hidePopover(); } catch (e) {}
+    pop.remove(); pop = null;
+    document.removeEventListener('click', fuera, true);
+    document.removeEventListener('keydown', teclas, true);
+    window.removeEventListener('scroll', reubicar, true);
+    window.removeEventListener('resize', reubicar);
+    if (origen) { origen.setAttribute('aria-expanded', 'false'); if (volverFoco) origen.focus(); }
+  }
+  function fuera(e){ if (pop && !pop.contains(e.target) && e.target !== origen && !origen.contains(e.target)) cerrar(false); }
+  function teclas(e){
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); cerrar(true); return; }
+    if (!pop || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    var it = [].slice.call(pop.querySelectorAll('a,button')), i = it.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    it[(i + (e.key === 'ArrowRight' ? 1 : it.length - 1)) % it.length].focus();
+  }
+  function reubicar(){
+    if (!pop || !origen) return;
+    var r = origen.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, m = 8;
+    var top = r.bottom + m;
+    if (top + h > window.innerHeight - m) top = r.top - h - m;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(m, Math.min(left, window.innerWidth - w - m));
+    pop.style.top = Math.max(m, top) + 'px'; pop.style.left = left + 'px';
+  }
+  function aviso(texto){
+    if (!tip) { tip = document.createElement('div'); tip.className = 'gx-share-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+    tip.textContent = texto;
+    capaSuperior(tip);
+    var r = (origen || document.body).getBoundingClientRect();
+    tip.style.left = '-9999px'; tip.classList.add('on');
+    var w = tip.offsetWidth, top = r.top - tip.offsetHeight - 10;
+    if (top < 8) top = r.bottom + 10;
+    tip.style.top = top + 'px';
+    tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + 'px';
+    clearTimeout(tTip); tTip = setTimeout(function(){ tip.classList.remove('on'); }, 2600);
+  }
+  function copiar(url){
+    function viejo(){
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); return Promise.resolve(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(url).then(function(){ return true; }, viejo);
+    return viejo();
+  }
+  // Los <dialog> abiertos con showModal() quedan en la "capa superior" del navegador: el menú
+  // también debe ir ahí (API popover) para no quedar escondido detrás del modal.
+  function capaSuperior(el){
+    if (!el.showPopover) return;
+    el.setAttribute('popover', 'manual');
+    try { if (el.matches(':popover-open')) el.hidePopover(); el.showPopover(); } catch (e) {}
+  }
+  function abrir(u){ window.open(u, '_blank', 'noopener,noreferrer,width=640,height=560'); }
+  window.gxCompartir = function(btn, url, titulo){
+    if (btn && btn.preventDefault) { btn.preventDefault(); btn = btn.currentTarget; }
+    var act = window.gxArticuloActual || {};
+    if (url === 'auto') { url = act.url || location.href; titulo = titulo || act.titulo; }
+    url = url || (btn && btn.getAttribute('data-url')) || (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+    try { url = new URL(url, location.href).href; } catch (e) {}
+    titulo = (titulo || (btn && btn.getAttribute('data-titulo')) || document.title || '').trim();
+    if (pop && origen === btn) { cerrar(true); return; }
+    cerrar(false);
+    origen = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-haspopup', 'true');
+    var u = encodeURIComponent(url), t = encodeURIComponent(titulo);
+    pop = document.createElement('div');
+    pop.className = 'gx-share-pop'; pop.setAttribute('role', 'group'); pop.setAttribute('aria-label', 'Compartir');
+    pop.innerHTML =
+      '<button type="button" class="gx-copy" data-a="copy" title="Copiar enlace" aria-label="Copiar enlace">' + I.copy + '</button>' +
+      '<button type="button" class="gx-ig" data-a="ig" title="Compartir en Instagram" aria-label="Compartir en Instagram">' + I.ig + '</button>' +
+      '<a class="gx-fb" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener" title="Compartir en Facebook" aria-label="Compartir en Facebook">' + I.fb + '</a>' +
+      '<a class="gx-wa" href="https://api.whatsapp.com/send?text=' + t + '%20' + u + '" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">' + I.wa + '</a>' +
+      '<a class="gx-mail" href="mailto:?subject=' + t + '&body=' + t + '%0A%0A' + u + '" title="Compartir por correo" aria-label="Compartir por correo">' + I.mail + '</a>';
+    document.body.appendChild(pop);
+    capaSuperior(pop);
+    pop.addEventListener('click', function(e){
+      var el = e.target.closest('a,button'); if (!el) return;
+      e.stopPropagation();
+      var a = el.getAttribute('data-a');
+      if (el.classList.contains('gx-fb')) { e.preventDefault(); abrir(el.href); cerrar(false); return; }
+      if (!a) { setTimeout(function(){ cerrar(false); }, 50); return; }
+      if (a === 'copy') { copiar(url).then(function(ok){ aviso(ok ? '¡Enlace copiado!' : 'No se pudo copiar el enlace'); }); cerrar(true); }
+      if (a === 'ig') {
+        // Instagram no permite compartir enlaces desde la web: en el celular se abre el menú
+        // del sistema (donde aparece Instagram); en el computador se copia el enlace.
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          cerrar(false); navigator.share({ title: titulo, url: url }).catch(function(){});
+        } else {
+          copiar(url).then(function(ok){ aviso(ok ? 'Enlace copiado: pégalo en tu historia, publicación o mensaje de Instagram' : 'No se pudo copiar el enlace'); });
+          cerrar(true);
+        }
+      }
+    });
+    reubicar();
+    requestAnimationFrame(function(){ if (pop) pop.classList.add('on'); });
+    pop.querySelector('button').focus({ preventScroll: true });
+    setTimeout(function(){
+      document.addEventListener('click', fuera, true);
+      document.addEventListener('keydown', teclas, true);
+      window.addEventListener('scroll', reubicar, true);
+      window.addEventListener('resize', reubicar);
+    }, 0);
+  };
+  // Botón Compartir en las tarjetas del blog
+  function enTarjeta(card){
+    if (card.querySelector(':scope > .gx-share-card')) return;
+    var a = card.matches('a[href*="blog/"]') ? card : card.querySelector('a[href*="blog/"]');
+    if (!a) return;
+    var h = card.querySelector('h2,h3,h4');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gx-share-btn gx-share-card';
+    b.setAttribute('aria-label', 'Compartir' + (h ? ': ' + h.textContent.trim() : ' este artículo'));
+    b.title = 'Compartir'; b.innerHTML = I.share;
+    var parar = function(e){ e.stopPropagation(); };
+    b.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      window.gxCompartir(b, a.getAttribute('href'), h ? h.textContent : '');
+    });
+    b.addEventListener('keydown', parar); b.addEventListener('pointerdown', parar); b.addEventListener('mousedown', parar);
+    if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+    card.appendChild(b);
+  }
+  window.gxTarjetas = function(selector){
+    var poner = function(){ [].forEach.call(document.querySelectorAll(selector), enTarjeta); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner); else poner();
+    var t; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(poner, 60); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  };
+  // Recuerda el artículo que se está abriendo (para los modales que se llenan dinámicamente)
+  document.addEventListener('click', function(e){
+    if (!e.target.closest || e.target.closest('.gx-share-pop,[data-gx-compartir],.gx-share-card')) return;
+    var a = e.target.closest('a[href*="blog/"]');
+    var caja = e.target.closest('article,li,[class*="card"],[class*="post"],[class*="nota"]');
+    if (!a && caja) a = caja.querySelector('a[href*="blog/"]');
+    if (!a) return;
+    caja = a.closest('article,li,[class*="card"],[class*="post"],[class*="nota"]');
+    var h = caja && caja.querySelector('h2,h3,h4');
+    window.gxArticuloActual = { url: a.href, titulo: (h ? h.textContent : a.textContent).trim() };
+  }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-gx-compartir]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    window.gxCompartir(b, b.getAttribute('data-url'), b.getAttribute('data-titulo'));
+  });
+})();
+</script>
+<!-- ═══ fin GestixPro · Compartir ═══ -->
+
 </body>
 </html>

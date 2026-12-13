@@ -3,14 +3,21 @@
   "nombre": "Reiki & Healing by Katy Rivera",
   "fuentes_html": "<style id=\"local-fonts\">\n/* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */\n@font-face{font-family:\"Cormorant Garamond\";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Cormorant Garamond\";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format(\"woff2\")}\n@font-face{font-family:\"Cormorant Garamond\";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Cormorant Garamond\";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Nunito Sans\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/nunito-sans-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Nunito Sans\";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/nunito-sans-latin-600-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Nunito Sans\";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/nunito-sans-latin-700-normal.woff2) format(\"woff2\")}\n</style>\n<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>",
   "tema": {
-    "fondo2": "#ffffff",
-    "texto": "#222",
-    "suave": "#666",
-    "borde": "#ddd",
-    "fondo": "#4D3A50",
+    "fondo": "#FFFDF9",
+    "fondo2": "#F7F1EA",
+    "texto": "#4D3A50",
+    "suave": "#756B78",
     "acento": "#8E5CC2",
-    "fuente_titulos": "'Cormorant Garamond',serif",
-    "fuente_texto": "'Nunito Sans',sans-serif"
+    "acento2": "#80629A",
+    "borde": "rgba(128,98,154,.22)",
+    "titulos": "#4D3A50",
+    "boton_texto": "#ffffff",
+    "cabecera": "rgba(255,253,249,.94)",
+    "cabecera_texto": "#4D3A50",
+    "fuente_titulos": "'Cormorant Garamond',Georgia,serif",
+    "fuente_texto": "'Nunito Sans','Segoe UI',system-ui,sans-serif",
+    "h1_max": "2.8rem",
+    "h1_min": "2rem"
   },
   "og_home": {
     "imagen": "img/katy2.png",
@@ -29,10 +36,59 @@
       [
         "Inicio",
         "",
-        "qué es el Reiki, beneficios, cómo es una sesión, preguntas frecuentes y agenda"
+        "qué es el Reiki, beneficios, los 7 chakras, cómo es la sesión, precios, cobertura y contacto"
+      ],
+      [
+        "Blog",
+        "#blog",
+        "artículos sobre Reiki, chakras y autocuidado"
       ]
+    ],
+    "titulo_blog": "Blog de bienestar y Reiki"
+  },
+  "nombre_html": "<span style=\"color:#80629A\">Reiki &amp; Healing</span><span style=\"color:#B06FA3\"> by Katy Rivera</span>",
+  "creditos_html": "Hecho con <span style=\"font-size:.8em\">💜</span> en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\" style=\"color:#050d1f;font-weight:inherit;text-decoration:none\">Gestix<span style=\"color:#00c2e0\">Pro</span></a>",
+  "lang": "es-CL",
+  "favicon": "img/logo.png",
+  "ancla_blog": "#blog",
+  "logo_html": "<img src=\"img/logo.png\" alt=\"\" width=\"40\" height=\"41\" style=\"margin-right:10px\">Reiki &amp; Healing",
+  "firma": "Katy Rivera · Reiki & Healing",
+  "nav": [
+    [
+      "¿Qué es Reiki?",
+      "#que-es"
+    ],
+    [
+      "Chakras",
+      "#chakras"
+    ],
+    [
+      "Precios",
+      "#precios"
+    ],
+    [
+      "Blog",
+      "#blog"
+    ]
+  ],
+  "cta": {
+    "titulo": "¿Te gustaría vivir esta experiencia en tu hogar?",
+    "texto": "Escríbele a Katy por WhatsApp y coordinen tu sesión de Reiki a domicilio en Santiago.",
+    "boton": "Agendar por WhatsApp",
+    "boton_corto": "Agendar",
+    "url": "https://wa.me/56956944275?text=Hola%20Katy%2C%20le%C3%AD%20tu%20blog%20y%20quiero%20agendar%20una%20sesi%C3%B3n%20de%20Reiki"
+  },
+  "nota_articulo": "El Reiki es una práctica complementaria de bienestar y relajación. No reemplaza tratamientos médicos ni psicológicos.",
+  "fuente": {
+    "tipo": "dom",
+    "modal": ".blog-modal[data-slug]",
+    "titulo": "h2",
+    "categoria": ".blog-modal-cat",
+    "cuerpo": ".blog-modal-body",
+    "excluir": [
+      ".gx-ad"
     ]
   },
-  "nombre_html": "<span style=\"color:#B9A7D9\">Reiki &amp; Healing</span><span style=\"color:#E8A9B8\"> by Katy Rivera</span>",
-  "creditos_html": "Hecho con <span style=\"font-size:.8em\">💜</span> en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\" style=\"color:#f5f9ff;font-weight:inherit;text-decoration:none\">Gestix<span style=\"color:#00c2e0\">Pro</span></a>"
+  "css_extra": "/* Móvil: sin desplazamiento horizontal de la página (red de seguridad) */html,body{overflow-x:hidden;overscroll-behavior-x:none}html{touch-action:pan-y pinch-zoom}body{position:relative;width:100%}h1,.box h2,.more h2,article h4{font-weight:700!important}.logo{font-weight:700}@font-face{font-family:'Syne';font-weight:800;font-display:swap;src:url(../assets/fonts/syne-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(../assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}aside.gx-ad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;margin:1.6rem 0 .4rem;padding:15px 16px 10px;border:1px solid rgba(0,194,224,.5);border-radius:14px;background:linear-gradient(rgba(0,194,224,.07),rgba(0,194,224,.07)),#0b1b2c;animation:gx-pulso 3.2s ease-in-out infinite}aside.gx-ad::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(0,194,224,.22) 50%,transparent 65%);background-size:250% 100%;animation:gx-brillo 5.2s ease-in-out infinite}aside.gx-ad .gx-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:'Syne',system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:#fff;white-space:nowrap}aside.gx-ad .gx-logo b{font-weight:800;color:#00c2e0}aside.gx-ad .gx-logo small{display:block;margin-right:-.22em;margin-top:3px;font-family:'DM Sans',system-ui,sans-serif;font-size:.42em;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7a8eab}aside.gx-ad .gx-pub{position:absolute;top:3px;left:16px;font-family:'DM Sans',system-ui,sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}aside.gx-ad a.gx-btn{flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#0a4bda,#1e6fff);color:#fff;text-decoration:none;white-space:nowrap;border:0}aside.gx-ad .gx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}aside.gx-ad a.gx-btn.gx-btn-web{background:transparent;border:1px solid rgba(0,194,224,.6);color:#7fe3f2}aside.gx-ad a.gx-btn:hover{filter:brightness(1.12)}@keyframes gx-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px rgba(0,194,224,.22)}}@keyframes gx-brillo{0%{background-position:120% 0}30.7%{background-position:-20% 0}30.8%{background-position:-20% 0}100%{background-position:120% 0}}@media (prefers-reduced-motion:reduce){aside.gx-ad,aside.gx-ad::after{animation:none}}@media (max-width:420px){aside.gx-ad .gx-logo{font-size:1.05rem}aside.gx-ad{padding:10px 12px}}",
+  "anuncio_html": "<aside class=\"gx-ad\" aria-label=\"Publicidad de GestixPro\"><span class=\"gx-pub\">Publicidad</span><span class=\"gx-logo\"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class=\"gx-btns\"><a class=\"gx-btn gx-btn-web\" href=\"https://gestixpro.cl\" target=\"_blank\" rel=\"noopener sponsored\">Visitar web</a><a class=\"gx-btn\" href=\"https://wa.me/56975233425?text=Hola%20GestixPro%2C%20vengo%20desde%20katyalmadeluz.cl.%20Quiero%20cotizar%20una%20p%C3%A1gina%20web.\" target=\"_blank\" rel=\"noopener sponsored\">Escribir por WhatsApp</a></span></aside>"
 }
